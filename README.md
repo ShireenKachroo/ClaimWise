@@ -17,7 +17,8 @@ ClaimWise/
 │       ├── documents.py      # PDF text extraction and document preparation
 │       ├── llm.py            # Gemini API integration
 │       ├── retrieval.py      # ChromaDB storage and retrieval
-│       └── schemas.py        # Pydantic models for structured data and responses
+│       ├── schemas.py        # Pydantic models for structured data and responses
+│       └── structure.py      # Deterministic document hierarchy reconstruction
 └── tests/                    # Automated tests, organized alongside future features
 ```
 
@@ -29,6 +30,8 @@ ClaimWise/
   environment. Secrets must not be committed.
 - `documents.py` will extract and prepare policy text using PyMuPDF.
 - `retrieval.py` will manage policy chunks and semantic search through ChromaDB.
+- `structure.py` converts extraction output into a JSON-friendly document
+  hierarchy without re-extracting the PDF or using an LLM.
 - `llm.py` will call Gemini through the official `google-genai` SDK and return
   model output for validation.
 - `schemas.py` will define Pydantic models used to validate structured outputs.
