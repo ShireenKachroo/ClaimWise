@@ -1,0 +1,13 @@
+# Environment
+venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Policy documents - local testing only
+policy_docs/*.pdf
+
+# Vector database
+chroma_db/
