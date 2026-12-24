@@ -18,7 +18,8 @@ ClaimWise/
 │       ├── llm.py            # Gemini API integration
 │       ├── retrieval.py      # ChromaDB storage and retrieval
 │       ├── schemas.py        # Pydantic models for structured data and responses
-│       └── structure.py      # Deterministic document hierarchy reconstruction
+│       ├── structure.py      # Deterministic document hierarchy reconstruction
+│       └── chunking.py       # Clause-aware chunk creation
 └── tests/                    # Automated tests, organized alongside future features
 ```
 
@@ -32,6 +33,8 @@ ClaimWise/
 - `retrieval.py` will manage policy chunks and semantic search through ChromaDB.
 - `structure.py` converts extraction output into a JSON-friendly document
   hierarchy without re-extracting the PDF or using an LLM.
+- `chunking.py` converts reconstructed documents into structured,
+  JSON-serializable chunks without embeddings or vector storage.
 - `llm.py` will call Gemini through the official `google-genai` SDK and return
   model output for validation.
 - `schemas.py` will define Pydantic models used to validate structured outputs.
