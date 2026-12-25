@@ -148,6 +148,10 @@ class IndexDocumentTests(unittest.TestCase):
                     stored["metadatas"][0]["document_id"],
                     "stable-document",
                 )
+                self.assertEqual(
+                    stored["metadatas"][0]["embedding_model"],
+                    "gemini-embedding-001",
+                )
             finally:
                 store.close()
 
