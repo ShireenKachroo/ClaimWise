@@ -11,6 +11,7 @@ from claimwise.chunking import (
     DEFAULT_CHUNK_SIZE,
     chunk_document,
 )
+from claimwise.config import get_embedding_model
 from claimwise.documents import extract_pdf
 from claimwise.embeddings import (
     DEFAULT_BATCH_SIZE,
@@ -389,11 +390,13 @@ def index_document(
                 artifacts=artifacts,
             )
 
+    selected_embedding_model = embedding_model or get_embedding_model()
+
     try:
         embeddings = generate_embeddings(
             chunks,
             client=embedding_client,
-            model=embedding_model,
+            model=selected_embedding_model,
             task_type=embedding_task_type,
             batch_size=embedding_batch_size,
         )
@@ -410,6 +413,10 @@ def index_document(
             warnings=warnings,
             artifacts=artifacts,
         )
+
+    for chunk in chunks:
+        if isinstance(chunk, dict) and isinstance(chunk.get("metadata"), dict):
+            chunk["metadata"]["embedding_model"] = selected_embedding_model
 
     if not isinstance(embeddings, list) or len(embeddings) != len(chunks):
         return _failed_result(
