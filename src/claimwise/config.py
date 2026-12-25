@@ -2,6 +2,11 @@
 
 import os
 
+from dotenv import load_dotenv
+
+
+load_dotenv()
+
 
 DEFAULT_EMBEDDING_MODEL = "gemini-embedding-001"
 DEFAULT_EMBEDDING_TASK_TYPE = "RETRIEVAL_DOCUMENT"

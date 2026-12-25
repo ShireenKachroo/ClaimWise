@@ -86,6 +86,23 @@ class ChromaVectorStoreTests(unittest.TestCase):
                 )
                 self.assertEqual(stored["metadatas"][0]["page_refs"], [1, 2])
 
+    def test_empty_metadata_list_is_serialized(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            with ChromaVectorStore(
+                persist_directory=directory,
+                collection_name="claimwise_test",
+            ) as store:
+                chunk = _chunk("doc-chunk-0", "doc", "Clause text.")
+                chunk["metadata"]["heading_path"] = []
+
+                store.index_chunks([chunk], [[0.1, 0.2]])
+                stored = store.get_document_chunks("doc")
+
+                self.assertEqual(
+                    stored["metadatas"][0]["heading_path"],
+                    "[]",
+                )
+
     def test_duplicate_indexing_replaces_without_duplicates(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             with ChromaVectorStore(

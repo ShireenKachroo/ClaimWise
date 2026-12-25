@@ -21,7 +21,8 @@ ClaimWise/
 │       ├── structure.py      # Deterministic document hierarchy reconstruction
 │       ├── chunking.py       # Clause-aware chunk creation
 │       ├── embeddings.py     # Gemini embedding generation
-│       └── vector_store.py   # Persistent ChromaDB storage
+│       ├── vector_store.py   # Persistent ChromaDB storage
+│       └── indexing.py       # End-to-end document indexing orchestration
 └── tests/                    # Automated tests, organized alongside future features
 ```
 
@@ -40,6 +41,8 @@ ClaimWise/
 - `embeddings.py` generates Gemini embeddings for chunk text using the
   document-oriented retrieval task type.
 - `vector_store.py` persists chunk text, embeddings, and metadata in ChromaDB.
+- `indexing.py` orchestrates extraction, reconstruction, chunking, embedding,
+  artifact writing, and ChromaDB indexing.
 - `llm.py` will call Gemini through the official `google-genai` SDK and return
   model output for validation.
 - `schemas.py` will define Pydantic models used to validate structured outputs.

@@ -24,7 +24,7 @@ def _flatten_metadata(metadata: dict[str, Any]) -> dict[str, Any]:
             isinstance(item, (str, int, float, bool))
             for item in value
         ):
-            flattened[key] = value
+            flattened[key] = value if value else _json_value(value)
         elif isinstance(value, (dict, tuple, list)):
             flattened[key] = _json_value(value)
         else:
