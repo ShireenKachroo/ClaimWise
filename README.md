@@ -16,14 +16,14 @@ ClaimWise/
 │       ├── config.py         # Application settings and environment configuration
 │       ├── documents.py      # PDF text extraction and document preparation
 │       ├── llm.py            # Gemini API integration
-│       ├── retrieval.py      # ChromaDB storage and retrieval
 │       ├── schemas.py        # Pydantic models for structured data and responses
 │       ├── structure.py      # Deterministic document hierarchy reconstruction
 │       ├── chunking.py       # Clause-aware chunk creation
 │       ├── embeddings.py     # Gemini embedding generation
 │       ├── vector_store.py   # Persistent ChromaDB storage
 │       ├── indexing.py       # End-to-end document indexing orchestration
-│       └── retrieval.py      # Query embedding and ChromaDB retrieval
+│       ├── retrieval.py      # Query embedding and ChromaDB retrieval
+│       └── generation.py     # Grounded Gemini answer generation
 └── tests/                    # Automated tests, organized alongside future features
 ```
 
@@ -34,7 +34,6 @@ ClaimWise/
 - `config.py` will centralize settings, including API credentials read from the
   environment. Secrets must not be committed.
 - `documents.py` will extract and prepare policy text using PyMuPDF.
-- `retrieval.py` will manage policy chunks and semantic search through ChromaDB.
 - `structure.py` converts extraction output into a JSON-friendly document
   hierarchy without re-extracting the PDF or using an LLM.
 - `chunking.py` converts reconstructed documents into structured,
@@ -46,6 +45,8 @@ ClaimWise/
   artifact writing, and ChromaDB indexing.
 - `retrieval.py` embeds user queries and retrieves relevant chunks from
   ChromaDB with document filtering and relevance thresholds.
+- `generation.py` creates grounded, structured answers from retrieved policy
+  evidence and validates citations against the supplied chunks.
 - `llm.py` will call Gemini through the official `google-genai` SDK and return
   model output for validation.
 - `schemas.py` will define Pydantic models used to validate structured outputs.

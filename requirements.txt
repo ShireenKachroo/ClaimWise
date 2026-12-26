@@ -3,3 +3,4 @@ pytest		# testing framework that discovers and runs tests
 google-genai
 chromadb
 python-dotenv
+pydantic

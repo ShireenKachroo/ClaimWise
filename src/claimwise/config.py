@@ -11,6 +11,7 @@ load_dotenv()
 DEFAULT_EMBEDDING_MODEL = "gemini-embedding-001"
 DEFAULT_EMBEDDING_TASK_TYPE = "RETRIEVAL_DOCUMENT"
 DEFAULT_QUERY_EMBEDDING_TASK_TYPE = "RETRIEVAL_QUERY"
+DEFAULT_GENERATION_MODEL = "gemini-helium"
 DEFAULT_CHROMA_PERSIST_DIRECTORY = "chroma_db"
 DEFAULT_CHROMA_COLLECTION_NAME = "claimwise_chunks"
 DEFAULT_RELEVANCE_THRESHOLD = 1.0
@@ -39,6 +40,13 @@ def get_query_embedding_task_type() -> str:
     return os.getenv(
         "GEMINI_QUERY_EMBEDDING_TASK_TYPE",
         DEFAULT_QUERY_EMBEDDING_TASK_TYPE,
+    )
+
+
+def get_generation_model() -> str:
+    return os.getenv(
+        "GEMINI_GENERATION_MODEL",
+        DEFAULT_GENERATION_MODEL,
     )
 
 
