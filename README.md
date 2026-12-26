@@ -23,7 +23,8 @@ ClaimWise/
 │       ├── vector_store.py   # Persistent ChromaDB storage
 │       ├── indexing.py       # End-to-end document indexing orchestration
 │       ├── retrieval.py      # Query embedding and ChromaDB retrieval
-│       └── generation.py     # Grounded Gemini answer generation
+│       ├── generation.py     # Grounded Gemini answer generation
+│       └── rag.py            # Retrieval-to-generation orchestration
 └── tests/                    # Automated tests, organized alongside future features
 ```
 
@@ -47,6 +48,7 @@ ClaimWise/
   ChromaDB with document filtering and relevance thresholds.
 - `generation.py` creates grounded, structured answers from retrieved policy
   evidence and validates citations against the supplied chunks.
+- `rag.py` orchestrates retrieval and generation for a user question.
 - `llm.py` will call Gemini through the official `google-genai` SDK and return
   model output for validation.
 - `schemas.py` will define Pydantic models used to validate structured outputs.
