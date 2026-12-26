@@ -1,13 +1,38 @@
-# Environment
+# Environment and local tooling
+.venv/
 venv/
 .env
+.env.*
+!.env.example
+.vscode/
+.idea/
 
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Packaging and build output
+build/
+dist/
+*.whl
 
 # Policy documents - local testing only
 policy_docs/*.pdf
 
 # Vector database
 chroma_db/
+
+# Local development artifacts
+data/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
