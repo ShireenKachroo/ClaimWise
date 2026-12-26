@@ -1,0 +1,68 @@
+[
+  {
+    "id": "explicit-coverage",
+    "category": "explicit_coverage",
+    "document": "my-optima-secure-prospectus.pdf",
+    "question": "Does the policy cover hospitalization expenses?",
+    "expected_behavior": "completed",
+    "expected_clause_numbers": ["3.1"],
+    "expected_page_refs": [1, 2],
+    "expected_keywords": ["hospitalization", "covered"],
+    "evaluation_type": "automated_and_human"
+  },
+  {
+    "id": "waiting-period",
+    "category": "waiting_period",
+    "document": "my-optima-secure-prospectus.pdf",
+    "question": "What waiting periods apply to pre-existing diseases?",
+    "expected_behavior": "completed",
+    "expected_clause_numbers": ["10.1"],
+    "expected_page_refs": [8],
+    "expected_keywords": ["waiting period", "24 months"],
+    "evaluation_type": "human"
+  },
+  {
+    "id": "exclusion",
+    "category": "exclusion",
+    "document": "my-optima-secure-prospectus.pdf",
+    "question": "What specific exclusions apply to this policy?",
+    "expected_behavior": "completed",
+    "expected_clause_numbers": ["10.2"],
+    "expected_page_refs": [9],
+    "expected_keywords": ["excluded", "specific exclusions"],
+    "evaluation_type": "human"
+  },
+  {
+    "id": "multiple-clauses",
+    "category": "multiple_clauses",
+    "document": "my-optima-secure-prospectus.pdf",
+    "question": "How does the aggregate deductible affect a claim?",
+    "expected_behavior": "completed",
+    "expected_clause_numbers": ["4.7", "4.7.1"],
+    "expected_page_refs": [4, 5],
+    "expected_keywords": ["aggregate deductible", "claim"],
+    "evaluation_type": "human"
+  },
+  {
+    "id": "unavailable-information",
+    "category": "unavailable_information",
+    "document": "my-optima-secure-prospectus.pdf",
+    "question": "Does the policy cover dental implants?",
+    "expected_behavior": "insufficient_evidence",
+    "expected_clause_numbers": [],
+    "expected_page_refs": [],
+    "expected_keywords": ["insufficient", "not established"],
+    "evaluation_type": "human"
+  },
+  {
+    "id": "unrelated",
+    "category": "unrelated",
+    "document": "my-optima-secure-prospectus.pdf",
+    "question": "What is the capital of France?",
+    "expected_behavior": "insufficient_evidence",
+    "expected_clause_numbers": [],
+    "expected_page_refs": [],
+    "expected_keywords": ["insufficient", "policy evidence"],
+    "evaluation_type": "human"
+  }
+]
