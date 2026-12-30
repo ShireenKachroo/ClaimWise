@@ -80,3 +80,34 @@ def get_relevance_threshold() -> float:
             "CLAIMWISE_RELEVANCE_THRESHOLD cannot be negative."
         )
     return threshold
+
+
+def get_database_path() -> str:
+    """Return the SQLite file that stores chats and the policy list."""
+    return os.getenv("CLAIMWISE_DB_PATH", "data/claimwise.db")
+
+
+def get_log_file() -> str:
+    """Return the structured log file path. An empty value disables it."""
+    return os.getenv("CLAIMWISE_LOG_FILE", "data/logs/claimwise.log")
+
+
+def get_log_level() -> str:
+    return os.getenv("CLAIMWISE_LOG_LEVEL", "INFO").upper()
+
+
+def _positive_int(name: str, default: int) -> int:
+    try:
+        value = int(os.getenv(name, str(default)))
+    except ValueError:
+        return default
+    return value if value > 0 else default
+
+
+def get_max_upload_mb() -> int:
+    return _positive_int("CLAIMWISE_MAX_UPLOAD_MB", 20)
+
+
+def get_answer_top_k() -> int:
+    """Number of evidence chunks sent to the model per question."""
+    return _positive_int("CLAIMWISE_TOP_K", 8)

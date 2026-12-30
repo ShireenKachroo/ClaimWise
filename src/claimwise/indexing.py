@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from claimwise.chunking import (
     DEFAULT_CHUNK_OVERLAP,
@@ -100,6 +100,16 @@ def _structured_warnings(structured: dict[str, Any]) -> list[dict[str, Any]]:
     return warnings
 
 
+def _notify(
+    progress_callback: Callable[[str, dict[str, Any]], None] | None,
+    stage: str,
+    **details: Any,
+) -> None:
+    """Report that a pipeline stage is about to start."""
+    if progress_callback is not None:
+        progress_callback(stage, details)
+
+
 def _error(code: str, message: str) -> dict[str, str]:
     return {"code": code, "message": message}
 
@@ -144,6 +154,7 @@ def index_document(
     embedding_batch_size: int = DEFAULT_BATCH_SIZE,
     chunk_size: int = DEFAULT_CHUNK_SIZE,
     chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
+    progress_callback: Callable[[str, dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
     """Extract, structure, chunk, embed, and persist one uploaded PDF."""
     if not isinstance(pdf_bytes, bytes):
@@ -186,6 +197,7 @@ def index_document(
     artifacts: dict[str, str] = {}
     warnings: list[dict[str, Any]] = []
 
+    _notify(progress_callback, "extracting")
     try:
         extraction = extract_pdf(pdf_bytes, original_filename)
     except Exception as exc:
@@ -257,6 +269,7 @@ def index_document(
                 artifacts=artifacts,
             )
 
+    _notify(progress_callback, "structuring", pages=pages_processed)
     try:
         structured = reconstruct_document(extraction)
     except Exception as exc:
@@ -324,6 +337,7 @@ def index_document(
                 artifacts=artifacts,
             )
 
+    _notify(progress_callback, "chunking")
     try:
         chunks = chunk_document(
             structured,
@@ -392,6 +406,7 @@ def index_document(
 
     selected_embedding_model = embedding_model or get_embedding_model()
 
+    _notify(progress_callback, "embedding", chunks=len(chunks))
     try:
         embeddings = generate_embeddings(
             chunks,
@@ -432,6 +447,7 @@ def index_document(
             artifacts=artifacts,
         )
 
+    _notify(progress_callback, "storing", chunks=len(chunks))
     owns_store = store is None
     try:
         vector_store = store or ChromaVectorStore(

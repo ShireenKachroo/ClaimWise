@@ -1,6 +1,7 @@
-pymupdf
-pytest		# testing framework that discovers and runs tests
-google-genai
-chromadb
-python-dotenv
-pydantic
+streamlit>=1.55
+pymupdf>=1.24
+google-genai>=1.0
+chromadb>=1.0
+python-dotenv>=1.0
+pydantic>=2.7
+pytest>=8.0

@@ -36,3 +36,8 @@ data/
 # OS and editor files
 .DS_Store
 Thumbs.db
+
+# Streamlit secrets and chat database
+.streamlit/secrets.toml
+*.db
+*.log
